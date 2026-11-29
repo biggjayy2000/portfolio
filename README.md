@@ -1,6 +1,6 @@
 # Security portfolio
 
-One page presenting the home-lab projects.
+One page for the home-lab work: four Python tools, two engagements, and the write-ups below.
 
 **Tools I built**
 
@@ -20,7 +20,29 @@ One page presenting the home-lab projects.
 - **[ad-home-lab](https://github.com/biggjayy2000/ad-home-lab)** — building and enumerating an Active
   Directory domain controller, from anonymous LDAP to SYSVOL and Kerberos, across 29 screenshots.
 
-Plus six lab writeups linked from the page and held in
+**Write-ups on this page**
+
+Incident response:
+
+- [Network incident analysis](writeups/network-incident-analysis/index.html) — a tcpdump capture
+  where the outage was DNS, ICMP "udp port 53 unreachable," not the website.
+- [Website compromise](writeups/website-compromise-incident-report/index.html) — a default admin
+  password, a planted download, and a redirect to a fake domain.
+- [TCP SYN flood](writeups/tcp-syn-flood-incident-report/index.html) — a travel agency web server
+  overwhelmed by SYN requests, and the containment that followed.
+- [Access control investigation](writeups/access-control-incident-investigation/index.html) — a
+  payroll log entry from `Legal\Administrator` on Up2-NoGud.
+
+Risk and compliance:
+
+- [Database server assessment](writeups/vulnerability-assessment-database-server/index.html) — a
+  public MySQL server, scored with NIST SP 800-30.
+- [Bank risk register](writeups/bank-risk-register-assessment/index.html) — five risks, likelihood
+  times severity, with a public financial-records database at 9.
+- [Security risk assessment](writeups/security-risk-assessment/index.html) — shared passwords, a
+  default database password, an open firewall, and no MFA.
+
+Six other lab writeups are linked from the page and held in
 **[labs](https://github.com/biggjayy2000/labs)**: Active Directory reconnaissance, an internal
 security audit, NIST CSF incident analysis, SQL log investigation, Linux permissions, and password
 hash auditing.
@@ -40,6 +62,7 @@ index.html                      the page
 images/                         screenshots rendered from real tool output
 home-page.png                   a full-page capture, for quick sharing
 projects/phishing-analyzer/     the phishing email checker, with samples
+writeups/                       incident reports and risk assessments, one folder each
 ```
 
 Every screenshot on the page comes from a real run — the tools' terminal output, the Juice Shop request

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Risk Register Assessment — Josiah Shields</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="writeup">
+  <p class="back"><a href="../../index.html#writeups">&larr; Portfolio</a></p>
+  <h1>Bank Risk Register Assessment</h1>
+<h2>Summary</h2>
+<p>I evaluated security risks affecting a commercial bank&#x27;s operational environment. I used a risk register to assess the likelihood and potential business impact of each risk and then calculated a priority score.</p>
+<h2>Scenario</h2>
+<p>The bank has 100 on-premise employees, 20 remote employees, 2,000 individual customers, and 200 commercial customers. Because the bank handles financial information and is subject to strict financial regulations, protecting its data, funds, and daily operations is a critical security requirement.</p>
+<h2>Tools and Skills</h2>
+<ul><li>Risk register</li><li>Likelihood and severity scoring</li><li>Risk prioritization</li><li>Recommendations for access control, encryption, MFA, and awareness training</li></ul>
+<h3>Risk scoring method</h3>
+<p>Likelihood and severity were scored from 1–3:</p>
+<ul><li>1 = Low / Rare</li><li>2 = Moderate / Likely</li><li>3 = High / Certain</li></ul>
+<p>Risk score = Likelihood × Severity</p>
+<p>Higher scores indicate risks that require greater priority.</p>
+<h2>Steps and Findings</h2>
+<p><strong>1. Asset: Funds — Business email compromise</strong></p>
+<p>Description: An employee is tricked into sharing confidential information.</p>
+<ul><li>Likelihood: 2 – Moderate</li><li>Severity: 3 – High</li><li>Priority score: 6 – High priority</li></ul>
+<p>Reasoning: The bank has many employees and remote workers who may receive phishing or social engineering attempts. A successful compromise could expose confidential information or enable fraudulent financial activity.</p>
+<p><strong>2. Asset: Customer data — Compromised user database</strong></p>
+<p>Description: Customer data is poorly encrypted.</p>
+<ul><li>Likelihood: 2 – Moderate</li><li>Severity: 3 – High</li><li>Priority score: 6 – High priority</li></ul>
+<p>Reasoning: Poor encryption increases the risk that exposed customer information could be accessed or misused. The bank maintains thousands of customer accounts, increasing the potential impact of a database compromise.</p>
+<p><strong>3. Asset: Financial records — Financial records leak</strong></p>
+<p>Description: A database server containing backed-up data is publicly accessible.</p>
+<ul><li>Likelihood: 3 – High</li><li>Severity: 3 – High</li><li>Priority score: 9 – Critical priority</li></ul>
+<p>Reasoning: A publicly accessible database creates a direct exposure of sensitive financial information. Because the server is accessible from the internet, the likelihood of unauthorized access is high and the potential impact is severe.</p>
+<p><strong>4. Asset: Funds — Theft</strong></p>
+<p>Description: The bank&#x27;s safe is left unlocked.</p>
+<ul><li>Likelihood: 2 – Moderate</li><li>Severity: 3 – High</li><li>Priority score: 6 – High priority</li></ul>
+<p>Reasoning: An unlocked safe removes an important physical security control. Unauthorized individuals could potentially access cash or other valuable assets, creating financial and operational consequences.</p>
+<p><strong>5. Asset: Operations — Supply chain disruption</strong></p>
+<p>Description: Delivery delays caused by natural disasters.</p>
+<ul><li>Likelihood: 1 – Low</li><li>Severity: 2 – Moderate</li><li>Priority score: 2 – Low priority</li></ul>
+<p>Reasoning: The bank is located in a coastal area, so natural disasters are possible. However, the scenario does not indicate that supply disruptions are currently frequent or likely to cause major operational damage.</p>
+<h3>Prioritization summary</h3>
+<table><thead><tr><th>Risk</th><th>Score</th><th>Priority</th></tr></thead><tbody><tr><td>Financial records leak</td><td>9</td><td>Critical</td></tr><tr><td>Business email compromise</td><td>6</td><td>High</td></tr><tr><td>Compromised user database</td><td>6</td><td>High</td></tr><tr><td>Theft</td><td>6</td><td>High</td></tr><tr><td>Supply chain disruption</td><td>2</td><td>Low</td></tr></tbody></table>
+<p>The highest-scoring risk is the publicly accessible database containing backed-up financial records. This risk combines a high likelihood of unauthorized access with potentially severe consequences.</p>
+<p>The other major risks involve weaknesses in human security, data protection, physical security, and business continuity. These findings show why cybersecurity requires multiple layers of protection rather than relying on a single security control.</p>
+<h3>Recommended security actions</h3>
+<ul><li>Restrict public access to database servers.</li><li>Encrypt sensitive customer and financial information.</li><li>Implement MFA and phishing-resistant authentication where appropriate.</li><li>Provide employees with security awareness and phishing training.</li><li>Maintain physical access controls for cash and sensitive areas.</li><li>Develop backup procedures and business continuity plans.</li><li>Regularly review the risk register as threats and business conditions change.</li></ul>
+<h2>Outcome</h2>
+<p>This assessment showed how a cybersecurity analyst can use a risk register to identify vulnerabilities, evaluate likelihood and impact, calculate risk scores, and prioritize security efforts.</p>
+<p>The analysis shows that risks involving exposed financial data and inadequate access controls should receive significant attention because they can directly affect confidentiality, financial assets, and regulatory obligations.</p>
+</article>
+</body>
+</html>

@@ -117,7 +117,7 @@
     <li><b>6</b> projects</li>
     <li><b>165</b> tests passing</li>
     <li><b>14</b> confirmed findings</li>
-    <li><b>6</b> lab writeups</li>
+    <li><b>13</b> write-ups</li>
     <li><b>0</b> dependencies</li>
   </ul>
 
@@ -376,11 +376,83 @@ Findings:
 
   </div>
 
-  <p style="margin:22px 0 0;font-size:14.5px;color:#667085">These six are the strongest of sixteen
-    writeups — the rest, with certificates and coursework, are in the
-    <a href="https://drive.google.com/drive/folders/1srtrsu9i6lvEGg4dojatligUGTaoswh3?usp=sharing">Drive portfolio</a>.
-    The published set lives in one repository:
-    <a href="https://github.com/biggjayy2000/labs">github.com/biggjayy2000/labs</a>.</p>
+  <p style="margin:22px 0 0;font-size:14.5px;color:#667085">These six live in
+    <a href="https://github.com/biggjayy2000/labs">github.com/biggjayy2000/labs</a>.
+    Incident reports and risk assessments from the same coursework are
+    <a href="#writeups">on this page</a>.
+    Certificates and the rest of the set are in the
+    <a href="https://drive.google.com/drive/folders/1srtrsu9i6lvEGg4dojatligUGTaoswh3?usp=sharing">Drive portfolio</a>.</p>
+</section>
+
+<section class="wrap" id="writeups">
+  <div class="section-head"><h2>Incident response</h2><div class="rule"></div></div>
+
+  <div class="labs">
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/network-incident-analysis/index.html">Network incident analysis</a></h3>
+      <p>Customers could not open the company site and saw &quot;destination port unreachable.&quot;
+        The tcpdump capture showed DNS queries answered with ICMP &quot;udp port 53 unreachable,&quot;
+        not a failure of the website itself.</p>
+      <a class="go" href="writeups/network-incident-analysis/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/website-compromise-incident-report/index.html">Website compromise</a></h3>
+      <p>A former employee guessed the default admin password, changed the site so visitors were asked
+        to download a file, and redirected them to a fake domain.</p>
+      <a class="go" href="writeups/website-compromise-incident-report/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/tcp-syn-flood-incident-report/index.html">TCP SYN flood</a></h3>
+      <p>A travel agency's public web server timed out under a high volume of TCP SYN requests from an
+        unfamiliar address. The write-up records the containment steps and the longer-term recommendations.</p>
+      <a class="go" href="writeups/tcp-syn-flood-incident-report/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/access-control-incident-investigation/index.html">Access control investigation</a></h3>
+      <p>An unexpected payroll event was created by <code>Legal\Administrator</code> from a computer named
+        Up2-NoGud. The payment was stopped. The write-up recommends least privilege, MFA, and an approval step.</p>
+      <a class="go" href="writeups/access-control-incident-investigation/index.html">Read the writeup &rarr;</a>
+    </article>
+
+  </div>
+
+  <div class="section-head" style="margin-top:36px"><h2>Risk and compliance</h2><div class="rule"></div></div>
+
+  <div class="labs">
+
+    <article class="lab">
+      <p class="kicker">Risk</p>
+      <h3><a href="writeups/vulnerability-assessment-database-server/index.html">Database server assessment</a></h3>
+      <p>A MySQL server had been open to the public for three years. Scored with NIST SP 800-30,
+        unauthorized access and a compromised account both came out at 9.</p>
+      <a class="go" href="writeups/vulnerability-assessment-database-server/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Risk</p>
+      <h3><a href="writeups/bank-risk-register-assessment/index.html">Bank risk register</a></h3>
+      <p>Five bank risks scored as likelihood times severity. A publicly accessible database of financial
+        records scored 9, critical. Three others scored 6, and a supply-chain risk scored 2.</p>
+      <a class="go" href="writeups/bank-risk-register-assessment/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Risk</p>
+      <h3><a href="writeups/security-risk-assessment/index.html">Security risk assessment</a></h3>
+      <p>After a breach of customer names and addresses, four gaps: shared passwords, a default database
+        password, a firewall with no traffic rules, and no MFA. Overall risk: high.</p>
+      <a class="go" href="writeups/security-risk-assessment/index.html">Read the writeup &rarr;</a>
+    </article>
+
+  </div>
 </section>
 
 <section class="wrap">
@@ -388,7 +460,7 @@ Findings:
   <div class="notes">
     <div>
       <h3>Verified, not just written</h3>
-      <p>114 tests across the two tools, including end-to-end runs: one scans a deliberately
+      <p>114 tests across the first two tools, including end-to-end runs: one scans a deliberately
         misconfigured server over a real socket, the other triages a 74-event incident and checks every
         rule fires. The engagements get the same treatment — a screenshot for every claim, and none for
         what I did not test.</p>
@@ -398,7 +470,7 @@ Findings:
     </div>
     <div>
       <h3>Zero dependencies</h3>
-      <p>Standard library only, in both. Nothing to install, so they run on any machine with Python —
+      <p>Standard library only. Nothing to install, so they run on any machine with Python —
         including a locked-down work laptop.</p>
       <h3 style="margin-top:20px">Limits stated up front</h3>
       <p>Passive scanning only, one URL per run; detection is threshold-based with no geolocation or
@@ -411,7 +483,7 @@ Findings:
   <div class="foot">
     <div>
       <span class="name">Josiah Shields</span>
-      <span class="role">Junior penetration tester &middot; entry-level cybersecurity</span>
+      <span class="role">Entry-level SOC / Security Analyst</span>
     </div>
     <nav>
       <a href="mailto:shieldsjay1117@gmail.com">shieldsjay1117@gmail.com</a>

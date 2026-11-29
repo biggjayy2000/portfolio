@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Risk Assessment — Josiah Shields</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="writeup">
+  <p class="back"><a href="../../index.html#writeups">&larr; Portfolio</a></p>
+  <h1>Security Risk Assessment</h1>
+<h2>Summary</h2>
+<p>I wrote a security risk assessment for a social media organization after a major data breach involving customer information such as names and addresses. After inspecting the organization&#x27;s network, four major vulnerabilities were identified. Overall risk: High.</p>
+<h2>Scenario</h2>
+<p>The organization wants to implement strong network hardening practices that can be performed consistently to prevent attacks and breaches in the future. If no action is taken to address the vulnerabilities below, the organization is at risk of experiencing another data breach or other attacks.</p>
+<h2>Tools and Skills</h2>
+<ul><li>Security risk assessment</li><li>Network hardening</li><li>Authentication and MFA</li><li>Firewall configuration</li><li>Least privilege</li></ul>
+<h2>Steps and Findings</h2>
+<p>The four major vulnerabilities were:</p>
+<table><thead><tr><th>Vulnerability</th><th>Risk</th><th>Recommended action</th></tr></thead><tbody><tr><td>Employees share passwords</td><td>High</td><td>Require unique accounts and strong passwords</td></tr><tr><td>Database uses default password</td><td>Critical</td><td>Replace with a strong, unique credential</td></tr><tr><td>Firewall lacks traffic rules</td><td>Critical</td><td>Implement inbound/outbound filtering</td></tr><tr><td>MFA is not enabled</td><td>High</td><td>Require MFA, especially for privileged accounts</td></tr></tbody></table>
+<p><strong>Password sharing.</strong> Shared credentials reduce accountability and increase the chance of unauthorized access. Employees should have individual accounts with unique credentials.</p>
+<p><strong>Default database password.</strong> A default administrative password creates a significant risk of privileged access. It should be changed immediately and protected with MFA.</p>
+<p><strong>Firewall configuration.</strong> Without traffic-filtering rules, unauthorized network traffic may reach internal systems. Firewall rules should follow the principle of least privilege.</p>
+<p><strong>Lack of MFA.</strong> Passwords alone provide limited protection if credentials are compromised. MFA adds an additional authentication layer.</p>
+<h3>Recommended priorities</h3>
+<ol><li>Change the default database password.</li><li>Enable MFA for administrative and high-risk accounts.</li><li>Eliminate password sharing and enforce individual accounts.</li><li>Configure firewall rules to restrict unnecessary traffic.</li><li>Continuously monitor authentication and network activity.</li></ol>
+<h2>Outcome</h2>
+<p>The organization has a high overall security risk because multiple basic security controls are missing, and a data breach has already occurred. Implementing strong authentication, MFA, properly configured firewalls, and least privilege access would reduce the attack surface and improve the organization&#x27;s overall security posture.</p>
+</article>
+</body>
+</html>
