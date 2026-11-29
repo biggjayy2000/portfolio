@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josiah Shields — Security Portfolio</title>
-<meta name="description" content="Four security projects from one home lab: a web scanner and a log triage tool written in Python, a penetration test against OWASP Juice Shop, and an Active Directory enumeration lab — with six written-up exercises.">
+<meta name="description" content="Security projects from one home lab: Python tools for web scanning, log triage, infrastructure-as-code review, and phishing email checks, a penetration test against OWASP Juice Shop, and an Active Directory lab — with six written-up exercises.">
 <style>
   :root {
     --ink: #101828;
@@ -108,16 +108,16 @@
 
 <header class="hero wrap">
   <p class="eyebrow">Security tooling &middot; penetration testing</p>
-  <h1>Three tools. Two engagements. One lab.</h1>
-  <p class="lede">A web scanner, a log triage tool and an infrastructure-as-code audit, all written from
-    scratch, plus a penetration test and an Active Directory lab documented request by request. Every
-    finding here has a screenshot behind it.</p>
+  <h1>Four tools. Two engagements. One lab.</h1>
+  <p class="lede">A web scanner, a log triage tool, an infrastructure-as-code audit and a phishing
+    email checker, all written from scratch, plus a penetration test and an Active Directory lab
+    documented request by request. Every finding here has a screenshot behind it.</p>
 
   <ul class="stats">
-    <li><b>5</b> projects</li>
+    <li><b>6</b> projects</li>
     <li><b>165</b> tests passing</li>
     <li><b>14</b> confirmed findings</li>
-    <li><b>6</b> lab writeups</li>
+    <li><b>13</b> write-ups</li>
     <li><b>0</b> dependencies</li>
   </ul>
 
@@ -205,6 +205,46 @@
       <div class="foot">
         <a href="https://github.com/biggjayy2000/iac-audit">View the code &rarr;</a>
         <a href="https://github.com/biggjayy2000/iac-audit/tree/main/examples">Example templates &rarr;</a>
+      </div>
+    </article>
+
+    <article class="project" style="min-width:0">
+      <div class="body">
+        <span class="tag defence">Defence</span>
+        <h3>Phishing Email Analyzer</h3>
+        <p class="tagline">Reads a saved .eml and scores the checks a SOC analyst runs first on a suspicious email.</p>
+        <ul>
+          <li>SPF, DKIM and DMARC from Authentication-Results, plus From against Reply-To and Return-Path.</li>
+          <li>Lookalike links, IP-address URLs, shorteners, a short lure list, and risky or double extensions.</li>
+          <li>A point score and a verdict: Likely Phishing, Suspicious, or Probably Safe, with the reasons listed.</li>
+        </ul>
+        <p class="tagline" style="font-size:14px;color:#667085">Python &middot; stdlib only &middot; 11 tests</p>
+      </div>
+      <div class="shot" style="min-width:0">
+        <pre style="margin:0;width:100%;min-width:0;background:#14181d;color:#d8dee9;border-radius:8px;padding:16px;font-family:'Cascadia Mono',Consolas,monospace;font-size:11.5px;line-height:1.55;overflow:auto"><span style="color:#8b98a8">$ python3 analyze.py samples/credential-harvest.eml</span>
+
+Verdict: <span style="color:#e06c75">Likely Phishing</span>
+Score: 154
+
+Findings:
+  +20  SPF result is fail
+  +20  DKIM result is fail
+  +20  DMARC result is fail
+  +15  Reply-To domain micros0ft-login.example
+       does not match From domain microsoft.com
+  +20  Link text
+       "https://account.microsoft.com/security"
+       does not match the real target
+       http://203.0.113.50/login/update
+  +20  Link points at an IP address instead of a name:
+       http://203.0.113.50/login/update
+
+<span style="color:#8b98a8">Thresholds: 0-14 Probably Safe, 15-39 Suspicious,
+40 or more Likely Phishing.</span></pre>
+      </div>
+      <div class="foot">
+        <a href="https://github.com/biggjayy2000/portfolio/tree/main/projects/phishing-analyzer">View the project &rarr;</a>
+        <a href="https://github.com/biggjayy2000/portfolio/blob/main/projects/phishing-analyzer/examples/credential-harvest.md">Sample report &rarr;</a>
       </div>
     </article>
 
@@ -336,11 +376,83 @@
 
   </div>
 
-  <p style="margin:22px 0 0;font-size:14.5px;color:#667085">These six are the strongest of sixteen
-    writeups — the rest, with certificates and coursework, are in the
-    <a href="https://drive.google.com/drive/folders/1srtrsu9i6lvEGg4dojatligUGTaoswh3?usp=sharing">Drive portfolio</a>.
-    The published set lives in one repository:
-    <a href="https://github.com/biggjayy2000/labs">github.com/biggjayy2000/labs</a>.</p>
+  <p style="margin:22px 0 0;font-size:14.5px;color:#667085">These six live in
+    <a href="https://github.com/biggjayy2000/labs">github.com/biggjayy2000/labs</a>.
+    Incident reports and risk assessments from the same coursework are
+    <a href="#writeups">on this page</a>.
+    Certificates and the rest of the set are in the
+    <a href="https://drive.google.com/drive/folders/1srtrsu9i6lvEGg4dojatligUGTaoswh3?usp=sharing">Drive portfolio</a>.</p>
+</section>
+
+<section class="wrap" id="writeups">
+  <div class="section-head"><h2>Incident response</h2><div class="rule"></div></div>
+
+  <div class="labs">
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/network-incident-analysis/index.html">Network incident analysis</a></h3>
+      <p>Customers could not open the company site and saw &quot;destination port unreachable.&quot;
+        The tcpdump capture showed DNS queries answered with ICMP &quot;udp port 53 unreachable,&quot;
+        not a failure of the website itself.</p>
+      <a class="go" href="writeups/network-incident-analysis/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/website-compromise-incident-report/index.html">Website compromise</a></h3>
+      <p>A former employee guessed the default admin password, changed the site so visitors were asked
+        to download a file, and redirected them to a fake domain.</p>
+      <a class="go" href="writeups/website-compromise-incident-report/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/tcp-syn-flood-incident-report/index.html">TCP SYN flood</a></h3>
+      <p>A travel agency's public web server timed out under a high volume of TCP SYN requests from an
+        unfamiliar address. The write-up records the containment steps and the longer-term recommendations.</p>
+      <a class="go" href="writeups/tcp-syn-flood-incident-report/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Incident</p>
+      <h3><a href="writeups/access-control-incident-investigation/index.html">Access control investigation</a></h3>
+      <p>An unexpected payroll event was created by <code>Legal\Administrator</code> from a computer named
+        Up2-NoGud. The payment was stopped. The write-up recommends least privilege, MFA, and an approval step.</p>
+      <a class="go" href="writeups/access-control-incident-investigation/index.html">Read the writeup &rarr;</a>
+    </article>
+
+  </div>
+
+  <div class="section-head" style="margin-top:36px"><h2>Risk and compliance</h2><div class="rule"></div></div>
+
+  <div class="labs">
+
+    <article class="lab">
+      <p class="kicker">Risk</p>
+      <h3><a href="writeups/vulnerability-assessment-database-server/index.html">Database server assessment</a></h3>
+      <p>A MySQL server had been open to the public for three years. Scored with NIST SP 800-30,
+        unauthorized access and a compromised account both came out at 9.</p>
+      <a class="go" href="writeups/vulnerability-assessment-database-server/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Risk</p>
+      <h3><a href="writeups/bank-risk-register-assessment/index.html">Bank risk register</a></h3>
+      <p>Five bank risks scored as likelihood times severity. A publicly accessible database of financial
+        records scored 9, critical. Three others scored 6, and a supply-chain risk scored 2.</p>
+      <a class="go" href="writeups/bank-risk-register-assessment/index.html">Read the writeup &rarr;</a>
+    </article>
+
+    <article class="lab">
+      <p class="kicker">Risk</p>
+      <h3><a href="writeups/security-risk-assessment/index.html">Security risk assessment</a></h3>
+      <p>After a breach of customer names and addresses, four gaps: shared passwords, a default database
+        password, a firewall with no traffic rules, and no MFA. Overall risk: high.</p>
+      <a class="go" href="writeups/security-risk-assessment/index.html">Read the writeup &rarr;</a>
+    </article>
+
+  </div>
 </section>
 
 <section class="wrap">
@@ -348,7 +460,7 @@
   <div class="notes">
     <div>
       <h3>Verified, not just written</h3>
-      <p>114 tests across the two tools, including end-to-end runs: one scans a deliberately
+      <p>114 tests across the first two tools, including end-to-end runs: one scans a deliberately
         misconfigured server over a real socket, the other triages a 74-event incident and checks every
         rule fires. The engagements get the same treatment — a screenshot for every claim, and none for
         what I did not test.</p>
@@ -358,7 +470,7 @@
     </div>
     <div>
       <h3>Zero dependencies</h3>
-      <p>Standard library only, in both. Nothing to install, so they run on any machine with Python —
+      <p>Standard library only. Nothing to install, so they run on any machine with Python —
         including a locked-down work laptop.</p>
       <h3 style="margin-top:20px">Limits stated up front</h3>
       <p>Passive scanning only, one URL per run; detection is threshold-based with no geolocation or
@@ -371,7 +483,7 @@
   <div class="foot">
     <div>
       <span class="name">Josiah Shields</span>
-      <span class="role">Junior penetration tester &middot; entry-level cybersecurity</span>
+      <span class="role">Entry-level SOC / Security Analyst</span>
     </div>
     <nav>
       <a href="mailto:shieldsjay1117@gmail.com">shieldsjay1117@gmail.com</a>

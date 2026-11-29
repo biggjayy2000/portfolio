@@ -1,0 +1,29 @@
+From: "Dana Chen, CEO" <dana.chen@company.example>
+Reply-To: dana.chen.ceo@gmail.com
+Return-Path: <mailer@promo-deals.example>
+To: alex.rivera@company.example
+Subject: Quick favor today
+Date: Wed, 26 Nov 2025 11:42:18 -0500
+Message-ID: <favor-1@promo-deals.example>
+X-Portfolio-Sample: fictional, not a real message
+Received: from mail.promo-deals.example (mail.promo-deals.example [203.0.113.9])
+    by mx.company.example (sample) with ESMTPS id demo3
+    for <alex.rivera@company.example>; Wed, 26 Nov 2025 11:42:10 -0500
+Authentication-Results: mx.company.example;
+    spf=fail smtp.mailfrom=promo-deals.example;
+    dkim=fail header.d=company.example;
+    dmarc=fail header.from=company.example
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Alex,
+
+I am stuck in a vendor meeting and need a quiet favor. Please buy two $200
+Amazon gift cards and send me the codes on this email. This is urgent.
+Do not call me, I cannot talk right now.
+
+I will pay you back this afternoon.
+
+Thanks,
+Dana Chen
+CEO

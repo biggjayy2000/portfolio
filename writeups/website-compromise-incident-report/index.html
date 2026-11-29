@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Incident Report — Website Compromise — Josiah Shields</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="writeup">
+  <p class="back"><a href="../../index.html#writeups">&larr; Portfolio</a></p>
+  <h1>Security Incident Report — Website Compromise</h1>
+<h2>Summary</h2>
+<p>YummyRecipesForMe experienced a web server compromise after a former employee gained access to the website&#x27;s administrative account through a brute force attack. The admin account was still using a default password, and no controls were in place to limit repeated login attempts. After getting in, the attacker changed the website source code so visitors were prompted to download malware and were then redirected to a fake site.</p>
+<h2>Scenario</h2>
+<p>YummyRecipesForMe is a website that sells recipes and cookbooks. A former employee lured users to a fake website with malware.</p>
+<p>The attacker repeatedly entered several known default passwords for the administrative account until they correctly guessed the right one. After they obtained the login credentials, they accessed the admin panel and changed the website&#x27;s source code. They embedded a JavaScript function that prompted visitors to download and run a file upon visiting the website. After embedding the malware, the attacker changed the password to the administrative account. When customers downloaded the file, they were redirected to a fake version of the website that contained the malware.</p>
+<p>Several hours after the attack, multiple customers emailed the helpdesk. They complained that the company&#x27;s website had prompted them to download a file to access free recipes. After running the file, the address of the website changed and their personal computers began running more slowly.</p>
+<p>The website owner tried to log in to the admin panel but was unable to, so they reached out to the website hosting provider.</p>
+<ul><li>Organization: YummyRecipesForMe</li><li>Incident type: Web server compromise / brute force attack</li><li>Severity: High</li><li>Primary attack vector: Brute force credential attack</li><li>Affected assets: Web server, administrative account, website source code</li></ul>
+<h2>Tools and Skills</h2>
+<ul><li>tcpdump</li><li>Sandbox analysis</li><li>DNS and HTTP traffic review</li><li>Incident documentation</li><li>Authentication and brute-force controls</li></ul>
+<h2>Steps and Findings</h2>
+<p>To address the incident, I created a sandbox environment to observe the suspicious website behavior. I ran the network protocol analyzer tcpdump, then typed in the URL for the website, yummyrecipesforme.com. As soon as the website loaded, I was prompted to download an executable file to update the browser. I accepted the download and allowed the file to run. The browser then redirected to a different URL, greatrecipesforme.com, which contained the malware.</p>
+<p>The logs showed the following process:</p>
+<ol><li>The browser initiates a DNS request for the IP address of yummyrecipesforme.com.</li><li>The DNS server replies with the correct IP address.</li><li>The browser initiates an HTTP request for the yummyrecipesforme.com webpage.</li><li>The browser initiates the download of the malware.</li><li>The browser initiates a DNS request for greatrecipesforme.com.</li><li>The DNS server responds with the IP address for greatrecipesforme.com.</li><li>The browser initiates an HTTP request to the IP address for greatrecipesforme.com.</li></ol>
+<p>A senior analyst confirmed that the website was compromised and checked the source code. JavaScript had been added to prompt website visitors to download an executable file. Analysis of the downloaded file found a script that redirects visitors&#x27; browsers from yummyrecipesforme.com to greatrecipesforme.com.</p>
+<p>The cybersecurity team reported that the web server was impacted by a brute force attack. The attacker was able to guess the password easily because the admin password was still set to the default password. Additionally, there were no controls in place to prevent a brute force attack.</p>
+<h3>Root cause</h3>
+<p>The primary root cause was poor administrative password security. The administrator account retained its default password, allowing the attacker to successfully guess the credentials through repeated login attempts.</p>
+<p>The absence of brute-force protections, such as login attempt limits or account lockout controls, allowed the attacker to continue attempting passwords without being blocked.</p>
+<h3>Impact</h3>
+<p>The compromise resulted in:</p>
+<ul><li>Unauthorized administrative access</li><li>Modification of website source code</li><li>Distribution of malicious software to visitors</li><li>Redirection of users to a fraudulent website</li><li>Potential compromise of customer devices</li><li>Loss of trust and potential reputational damage</li><li>Temporary loss of control over the administrative account</li></ul>
+<h3>Recommended security controls</h3>
+<p>The organization should immediately:</p>
+<ul><li>Replace all default credentials with unique, strong passwords.</li><li>Enable multi-factor authentication (MFA) for administrative accounts.</li><li>Implement account lockout or rate-limiting after repeated failed login attempts.</li><li>Monitor and alert on abnormal authentication activity.</li><li>Restrict administrative access to authorized users and trusted networks where possible.</li><li>Regularly audit website source code for unauthorized modifications.</li><li>Maintain secure backups of website files for recovery.</li><li>Deploy endpoint and web-security monitoring to detect malicious file distribution.</li></ul>
+<h2>Outcome</h2>
+<p>The investigation determined that the incident originated from a brute force attack against an administrator account protected by a default password. Once authenticated, the attacker modified the website to distribute malware and redirect visitors to a fraudulent domain.</p>
+<p>The incident shows the importance of strong authentication, MFA, brute-force protection, access controls, and continuous monitoring. Implementing these controls would significantly reduce the risk of unauthorized administrative access and limit an attacker&#x27;s ability to modify the website if an account were compromised.</p>
+</article>
+</body>
+</html>

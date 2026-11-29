@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Incident Report — TCP SYN Flood — Josiah Shields</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="writeup">
+  <p class="back"><a href="../../index.html#writeups">&larr; Portfolio</a></p>
+  <h1>Cybersecurity Incident Report — TCP SYN Flood</h1>
+<h2>Summary</h2>
+<p>A travel agency&#x27;s public web server was hit by a high volume of TCP SYN requests from an unfamiliar IP address. Employees and customers received connection timeouts when trying to access the website. I identified the activity as a TCP SYN flood denial-of-service attack, took immediate containment steps, and recommended longer-term protections.</p>
+<h2>Scenario</h2>
+<p>The company advertises sales and promotions on its website, and employees regularly use the sales page to search for vacation packages for customers. An automated alert reported a problem with the web server. Visiting the site returned a connection timeout.</p>
+<p>A packet capture showed a large number of TCP SYN requests coming from an unfamiliar IP address. The web server appeared to be overwhelmed by the volume of incoming traffic and was losing its ability to respond.</p>
+<ul><li>Incident type: Denial-of-service (DoS) — TCP SYN flood</li><li>Severity: High</li><li>Affected asset: Public web server</li><li>Primary protocol: TCP</li></ul>
+<h2>Tools and Skills</h2>
+<ul><li>Packet capture / packet analysis</li><li>TCP three-way handshake</li><li>DoS identification</li><li>Incident response and containment</li><li>Firewall blocking and follow-up recommendations</li></ul>
+<h2>Steps and Findings</h2>
+<h3>Technical analysis</h3>
+<p>The activity is consistent with a TCP SYN flood attack. During a normal TCP three-way handshake, a client sends a SYN, the server responds with SYN-ACK, and the client completes the connection with an ACK.</p>
+<p>During the incident, the server received excessive SYN requests without normal connection completion. This caused a large number of half-open connections and consumed server resources, ultimately resulting in connection timeouts.</p>
+<h3>Immediate response</h3>
+<ul><li>Temporarily took the affected server offline to allow resources to recover.</li><li>Blocked the identified source IP address at the firewall.</li><li>Reported the incident to management and security engineering.</li></ul>
+<h3>Business impact</h3>
+<p>The attack disrupted website availability and prevented employees from accessing vacation packages used to assist customers. Continued disruption could result in lost sales, reduced employee productivity, and customer dissatisfaction.</p>
+<h3>Recommended remediation</h3>
+<p>The IP block should not be considered a permanent solution because attackers can use additional or spoofed IP addresses. Recommended controls include:</p>
+<ul><li>Enable SYN flood protection / SYN cookies.</li><li>Implement TCP connection and traffic-rate limiting.</li><li>Deploy appropriate DDoS protection.</li><li>Improve IDS/IPS and network monitoring.</li><li>Establish normal traffic baselines for anomaly detection.</li><li>Preserve packet captures, firewall logs, and server logs for investigation.</li></ul>
+<h2>Outcome</h2>
+<p>The evidence indicates a TCP SYN flood DoS attack that overwhelmed the web server&#x27;s connection-handling resources and caused legitimate users to experience connection timeouts. Immediate containment was successful, but layered network and DDoS protections are necessary to reduce the likelihood and impact of future attacks.</p>
+</article>
+</body>
+</html>

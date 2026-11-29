@@ -1,0 +1,35 @@
+From: Accounts Payable <ap@vendor-billing.example>
+Reply-To: ap@vendor-billing.example
+Return-Path: <ap@vendor-billing.example>
+To: alex.rivera@company.example
+Subject: Invoice INV-20418 overdue - payment required today
+Date: Mon, 24 Nov 2025 09:14:22 -0500
+Message-ID: <inv-20418@vendor-billing.example>
+X-Portfolio-Sample: fictional, not a real message
+Authentication-Results: mx.company.example;
+    spf=softfail smtp.mailfrom=vendor-billing.example;
+    dkim=none;
+    dmarc=fail header.from=vendor-billing.example
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sample_boundary"
+
+--sample_boundary
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html>
+<body>
+<p>Hello,</p>
+<p>Invoice INV-20418 is overdue and payment required today. Please act now.</p>
+<p>This is urgent.</p>
+<p>You can <a href="https://bit.ly/not-a-real-invoice-sample">https://vendor-billing.example/invoices/20418</a> or open the attachment.</p>
+<p>Accounts Payable</p>
+</body>
+</html>
+--sample_boundary
+Content-Type: text/plain; charset="utf-8"; name="Invoice-20418.pdf.exe"
+Content-Disposition: attachment; filename="Invoice-20418.pdf.exe"
+Content-Transfer-Encoding: 7bit
+
+This is a harmless text file used as a sample. It is not a program.
+--sample_boundary--

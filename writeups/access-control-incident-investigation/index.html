@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Control Incident Investigation — Josiah Shields</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="writeup">
+  <p class="back"><a href="../../index.html#writeups">&larr; Portfolio</a></p>
+  <h1>Access Control Incident Investigation</h1>
+<h2>Summary</h2>
+<p>A growing business found an unauthorized deposit made to an unknown bank account. The finance manager confirmed they did not authorize the transaction, but the payment was successfully stopped. I reviewed the access log to identify the user, time, and device involved, then looked at possible authorization weaknesses and recommended controls to help prevent a similar incident.</p>
+<h2>Scenario</h2>
+<p>This was a portfolio investigation based on a provided access log from a payroll event. The organization did not yet have a dedicated cybersecurity role, so the work was to review the log, identify what happened, and recommend security controls.</p>
+<h2>Tools and Skills</h2>
+<ul><li>Access log review</li><li>Incident identification</li><li>Access control and least privilege</li><li>Recommendations for MFA, monitoring, and approval controls</li></ul>
+<h2>Steps and Findings</h2>
+<h3>Incident evidence</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Event source</td><td>AdsmEmployeeService</td></tr><tr><td>Event ID</td><td>1227</td></tr><tr><td>Date</td><td>10/03/2023</td></tr><tr><td>Time</td><td>8:29:57 AM</td></tr><tr><td>User</td><td>Legal\Administrator</td></tr><tr><td>Computer</td><td>Up2-NoGud</td></tr><tr><td>IP address</td><td>152.207.255.255</td></tr><tr><td>Event</td><td>Payroll event added</td></tr><tr><td>Account used</td><td>FAUX_BANK</td></tr></tbody></table>
+<p>The log shows that the payroll event was created using the Legal\Administrator account from the computer named Up2-NoGud at 8:29:57 AM on October 3, 2023.</p>
+<p>The use of an administrator-level account to create an unexpected payroll event is a significant indicator that the account or device may have been compromised or misused.</p>
+<h3>Authorization issues</h3>
+<p><strong>1. Excessive privileges</strong></p>
+<p>The account used was an administrator account. Payroll or financial transactions should follow least-privilege principles so users only have the permissions required for their job responsibilities.</p>
+<p><strong>2. Account activity requires investigation</strong></p>
+<p>The unexpected payroll event indicates that the account&#x27;s activity was not consistent with the expected transaction. The account and associated device should be investigated to determine whether the activity was authorized or resulted from account compromise.</p>
+<h3>Recommended security controls</h3>
+<ul><li>Apply least-privilege access to financial and payroll systems.</li><li>Require MFA for administrator and financial accounts.</li><li>Separate administrative accounts from standard user accounts.</li><li>Implement approval controls for financial transactions.</li><li>Monitor and alert on unusual payroll or financial activity.</li><li>Review administrator accounts and disable unnecessary accounts or privileges.</li><li>Maintain detailed audit logs for financial transactions.</li></ul>
+<h2>Outcome</h2>
+<p>The access log provides evidence that an administrator-level account created an unexpected payroll event. The main security concern is excessive privilege combined with insufficient controls around sensitive financial activity.</p>
+<p>Implementing least privilege, MFA, transaction approval, and stronger monitoring would reduce the likelihood and potential impact of a similar incident occurring again.</p>
+</article>
+</body>
+</html>
