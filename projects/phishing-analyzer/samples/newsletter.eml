@@ -1,0 +1,36 @@
+From: Security Weekly <news@securityweekly.example>
+Reply-To: news@securityweekly.example
+Return-Path: <bounces@securityweekly.example>
+To: alex.rivera@company.example
+Subject: This week: patch Tuesday notes
+Date: Tue, 18 Nov 2025 07:00:03 -0500
+Message-ID: <weekly-47@securityweekly.example>
+X-Portfolio-Sample: fictional, not a real message
+Authentication-Results: mx.company.example;
+    spf=pass smtp.mailfrom=securityweekly.example;
+    dkim=pass header.d=securityweekly.example;
+    dmarc=pass header.from=securityweekly.example
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sample_boundary"
+
+--sample_boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Alex,
+
+Here are this week's notes: https://securityweekly.example/2025/11/patch-tuesday
+
+We wrote up the patches and a short reading list. The plain-text attachment
+is the same list, if you want to keep it.
+
+Unsubscribe: https://securityweekly.example/unsubscribe
+
+-- Security Weekly
+--sample_boundary
+Content-Type: text/plain; charset="utf-8"; name="weekly-notes.txt"
+Content-Disposition: attachment; filename="weekly-notes.txt"
+Content-Transfer-Encoding: 7bit
+
+Patch Tuesday was this week. Notes from the newsletter, nothing to open.
+--sample_boundary--

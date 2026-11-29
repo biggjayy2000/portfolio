@@ -1,6 +1,6 @@
 # Security portfolio
 
-One page presenting four projects from the same home lab.
+One page presenting the home-lab projects.
 
 **Tools I built**
 
@@ -8,6 +8,10 @@ One page presenting four projects from the same home lab.
   authorization guard and severity-ranked reports.
 - **[logtriage](https://github.com/biggjayy2000/logtriage)** — detection over SSH auth and web access
   logs, with eight MITRE-mapped rules and incident reports.
+- **[iac-audit](https://github.com/biggjayy2000/iac-audit)** — reads Terraform and CloudFormation
+  before anything is deployed and reports the misconfigurations.
+- **[Phishing Email Analyzer](projects/phishing-analyzer/)** — a small Python script that reads a
+  `.eml` file and scores common phishing clues. It lives in this repository.
 
 **Engagements**
 
@@ -32,9 +36,10 @@ Pushes to `main` rebuild it automatically.
 ## Contents
 
 ```
-index.html          the page
-images/             screenshots rendered from real tool output
-home-page.png       a full-page capture, for quick sharing
+index.html                      the page
+images/                         screenshots rendered from real tool output
+home-page.png                   a full-page capture, for quick sharing
+projects/phishing-analyzer/     the phishing email checker, with samples
 ```
 
 Every screenshot on the page comes from a real run — the tools' terminal output, the Juice Shop request

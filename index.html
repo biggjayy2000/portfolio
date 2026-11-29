@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josiah Shields — Security Portfolio</title>
-<meta name="description" content="Four security projects from one home lab: a web scanner and a log triage tool written in Python, a penetration test against OWASP Juice Shop, and an Active Directory enumeration lab — with six written-up exercises.">
+<meta name="description" content="Security projects from one home lab: Python tools for web scanning, log triage, infrastructure-as-code review, and phishing email checks, a penetration test against OWASP Juice Shop, and an Active Directory lab — with six written-up exercises.">
 <style>
   :root {
     --ink: #101828;
@@ -108,13 +108,13 @@
 
 <header class="hero wrap">
   <p class="eyebrow">Security tooling &middot; penetration testing</p>
-  <h1>Three tools. Two engagements. One lab.</h1>
-  <p class="lede">A web scanner, a log triage tool and an infrastructure-as-code audit, all written from
-    scratch, plus a penetration test and an Active Directory lab documented request by request. Every
-    finding here has a screenshot behind it.</p>
+  <h1>Four tools. Two engagements. One lab.</h1>
+  <p class="lede">A web scanner, a log triage tool, an infrastructure-as-code audit and a phishing
+    email checker, all written from scratch, plus a penetration test and an Active Directory lab
+    documented request by request. Every finding here has a screenshot behind it.</p>
 
   <ul class="stats">
-    <li><b>5</b> projects</li>
+    <li><b>6</b> projects</li>
     <li><b>165</b> tests passing</li>
     <li><b>14</b> confirmed findings</li>
     <li><b>6</b> lab writeups</li>
@@ -205,6 +205,46 @@
       <div class="foot">
         <a href="https://github.com/biggjayy2000/iac-audit">View the code &rarr;</a>
         <a href="https://github.com/biggjayy2000/iac-audit/tree/main/examples">Example templates &rarr;</a>
+      </div>
+    </article>
+
+    <article class="project" style="min-width:0">
+      <div class="body">
+        <span class="tag defence">Defence</span>
+        <h3>Phishing Email Analyzer</h3>
+        <p class="tagline">Reads a saved .eml and scores the checks a SOC analyst runs first on a suspicious email.</p>
+        <ul>
+          <li>SPF, DKIM and DMARC from Authentication-Results, plus From against Reply-To and Return-Path.</li>
+          <li>Lookalike links, IP-address URLs, shorteners, a short lure list, and risky or double extensions.</li>
+          <li>A point score and a verdict: Likely Phishing, Suspicious, or Probably Safe, with the reasons listed.</li>
+        </ul>
+        <p class="tagline" style="font-size:14px;color:#667085">Python &middot; stdlib only &middot; 11 tests</p>
+      </div>
+      <div class="shot" style="min-width:0">
+        <pre style="margin:0;width:100%;min-width:0;background:#14181d;color:#d8dee9;border-radius:8px;padding:16px;font-family:'Cascadia Mono',Consolas,monospace;font-size:11.5px;line-height:1.55;overflow:auto"><span style="color:#8b98a8">$ python3 analyze.py samples/credential-harvest.eml</span>
+
+Verdict: <span style="color:#e06c75">Likely Phishing</span>
+Score: 154
+
+Findings:
+  +20  SPF result is fail
+  +20  DKIM result is fail
+  +20  DMARC result is fail
+  +15  Reply-To domain micros0ft-login.example
+       does not match From domain microsoft.com
+  +20  Link text
+       "https://account.microsoft.com/security"
+       does not match the real target
+       http://203.0.113.50/login/update
+  +20  Link points at an IP address instead of a name:
+       http://203.0.113.50/login/update
+
+<span style="color:#8b98a8">Thresholds: 0-14 Probably Safe, 15-39 Suspicious,
+40 or more Likely Phishing.</span></pre>
+      </div>
+      <div class="foot">
+        <a href="https://github.com/biggjayy2000/portfolio/tree/main/projects/phishing-analyzer">View the project &rarr;</a>
+        <a href="https://github.com/biggjayy2000/portfolio/blob/main/projects/phishing-analyzer/examples/credential-harvest.md">Sample report &rarr;</a>
       </div>
     </article>
 
