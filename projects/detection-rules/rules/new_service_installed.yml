@@ -1,0 +1,18 @@
+title: New Windows service installed
+id: 4c0b6a2e-1d44-4f0a-9a11-000000000011
+status: experimental
+description: Event 7045, a service was installed on the system.
+author: Josiah Shields
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1543.003
+falsepositives:
+  - Software installers adding a real service

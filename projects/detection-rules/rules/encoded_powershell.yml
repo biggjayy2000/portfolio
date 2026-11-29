@@ -1,0 +1,27 @@
+title: Encoded PowerShell command
+id: 4c0b6a2e-1d44-4f0a-9a11-000000000004
+status: experimental
+description: >
+  PowerShell started with an encoded command or FromBase64String.
+  I left out a bare -enc search because it also matches -Encoding.
+author: Josiah Shields
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    EventID: 1
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_encoded:
+    CommandLine|contains:
+      - '-encodedcommand'
+      - 'frombase64string'
+  condition: selection_image and selection_encoded
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+falsepositives:
+  - Some admin tools really do pass an encoded command

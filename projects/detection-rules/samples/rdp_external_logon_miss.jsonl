@@ -1,0 +1,4 @@
+{"EventID": 4624, "LogonType": 10, "IpAddress": "10.1.2.3", "TargetUserName": "jsmith"}
+{"EventID": 4624, "LogonType": 10, "IpAddress": "192.168.1.20", "TargetUserName": "jsmith"}
+{"EventID": 4624, "LogonType": 10, "IpAddress": "172.20.5.5", "TargetUserName": "jsmith"}
+{"EventID": 4624, "LogonType": 3, "IpAddress": "203.0.113.44", "TargetUserName": "jsmith"}
