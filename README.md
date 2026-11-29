@@ -1,6 +1,6 @@
 # Security portfolio
 
-One page for the home-lab work: four Python tools, two engagements, and the write-ups below.
+One page for the home-lab work: five tools, two engagements, and the write-ups below.
 
 **Tools I built**
 
@@ -12,6 +12,8 @@ One page for the home-lab work: four Python tools, two engagements, and the writ
   before anything is deployed and reports the misconfigurations.
 - **[Phishing Email Analyzer](projects/phishing-analyzer/)** — a small Python script that reads a
   `.eml` file and scores common phishing clues. It lives in this repository.
+- **[Detection Rules Pack](projects/detection-rules/)** — twelve Sigma rules and four YARA rules,
+  with fake logs and pytest. It lives in this repository.
 
 **Engagements**
 
@@ -62,6 +64,7 @@ index.html                      the page
 images/                         screenshots rendered from real tool output
 home-page.png                   a full-page capture, for quick sharing
 projects/phishing-analyzer/     the phishing email checker, with samples
+projects/detection-rules/       Sigma and YARA rules, with sample logs and tests
 writeups/                       incident reports and risk assessments, one folder each
 ```
 

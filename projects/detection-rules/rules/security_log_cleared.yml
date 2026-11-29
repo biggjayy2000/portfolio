@@ -1,0 +1,18 @@
+title: Windows security log cleared
+id: 4c0b6a2e-1d44-4f0a-9a11-000000000007
+status: experimental
+description: Event 1102, the audit log was cleared.
+author: Josiah Shields
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+falsepositives:
+  - An admin cleared the log during maintenance and wrote it down

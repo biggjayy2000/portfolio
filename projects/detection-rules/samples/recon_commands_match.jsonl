@@ -1,0 +1,3 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\whoami.exe", "CommandLine": "whoami /all"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\net.exe", "CommandLine": "net user"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\nltest.exe", "CommandLine": "nltest /dclist:corp.example"}

@@ -1,0 +1,1 @@
+I read that AutoOpen is a macro name. This file does not create a shell.

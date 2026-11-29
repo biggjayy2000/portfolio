@@ -1,0 +1,20 @@
+title: bitsadmin transfer started
+id: 4c0b6a2e-1d44-4f0a-9a11-000000000012
+status: experimental
+description: bitsadmin.exe was run with /transfer.
+author: Josiah Shields
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    EventID: 1
+    Image|endswith: '\bitsadmin.exe'
+    CommandLine|contains: /transfer
+  condition: selection
+level: medium
+tags:
+  - attack.defense_evasion
+  - attack.t1197
+falsepositives:
+  - An old admin script that still uses bitsadmin to copy a file

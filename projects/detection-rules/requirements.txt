@@ -1,0 +1,4 @@
+pytest
+pyyaml
+# yara-python is optional. The YARA tests skip when it is not installed.
+# yara-python
